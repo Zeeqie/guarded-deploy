@@ -155,3 +155,7 @@ Full write-ups with timelines: [docs/incidents.md](docs/incidents.md).
 - Clean up unused published Lambda versions (failed deploys stay published).
 
 License: [MIT](LICENSE)
+
+## How this was built
+
+Built with Claude Code as a pair programmer. I set the architecture and constraints, reviewed every change, and made the design and security decisions recorded in DECISIONS.md.
