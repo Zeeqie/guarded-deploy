@@ -61,6 +61,12 @@ def test_published_tables_match_raw_data(script, doc):
         assert block.strip() in text, f"{doc} is out of date with {script}:\n{block}"
 
 
+def test_readme_trials_summary_matches_raw_data():
+    out = run_script("analyze_trials.py")
+    block = re.search(r"^\| Metric \| n \|.*?(?=\n\n)", out, re.M | re.S).group(0)
+    assert block in (ROOT / "README.md").read_text(), "README trials table is out of date"
+
+
 def evidence_refs(text: str) -> set[str]:
     refs = set(re.findall(r"\]\((?!https?:|#)([^)]+)\)", text))  # relative markdown links
     refs |= {m.rstrip(".,;:") for m in re.findall(r"\braw/[^\s`)]+", text)}  # raw/... paths
