@@ -1,0 +1,26 @@
+METRIC deploy_started_at=1795880661636
+2026-11-28T15:44:21.637Z DEPLOY_START function=guarded-deploy alias=live image=guarded-deploy:0eeb504f57cd189dc977c4090fdd1caa5ff58e8b
+2026-11-28T15:44:23.007Z PREV: alias live -> version 17
+2026-11-28T15:44:27.410Z PUBLISHED: version 18; waiting for it to be ready
+METRIC version_active_at=1795880682856
+2026-11-28T15:44:42.858Z ACTIVE: version 18
+2026-11-28T15:44:42.859Z SMOKE_START: invoking version 18 directly with health.json
+2026-11-28T15:44:46.460Z SMOKE_RESULT: function_error=none status=200 version=0eeb504f57cd189dc977c4090fdd1caa5ff58e8b
+METRIC smoke_passed_at=1795880686461
+2026-11-28T15:44:46.462Z SMOKE_PASS: version 18 reports 0eeb504f57cd189dc977c4090fdd1caa5ff58e8b
+METRIC alias_moved_at=1795880687709
+2026-11-28T15:44:47.710Z ALIAS_MOVED: live 17 -> 18
+2026-11-28T15:44:47.711Z !!!!!!!! FAULT_INJECTION: live check will expect 0000000000000000000000000000000000000000 so it MUST fail !!!!!!!!
+2026-11-28T15:44:47.712Z !!!!!!!! FAULT_INJECTION: this run exists to prove automatic rollback works   !!!!!!!!
+2026-11-28T15:44:48.437Z LIVE_CHECK attempt=1/5 status=200 version=0eeb504f57cd189dc977c4090fdd1caa5ff58e8b expected=0000000000000000000000000000000000000000
+2026-11-28T15:44:51.117Z LIVE_CHECK attempt=2/5 status=200 version=0eeb504f57cd189dc977c4090fdd1caa5ff58e8b expected=0000000000000000000000000000000000000000
+2026-11-28T15:44:53.786Z LIVE_CHECK attempt=3/5 status=200 version=0eeb504f57cd189dc977c4090fdd1caa5ff58e8b expected=0000000000000000000000000000000000000000
+2026-11-28T15:44:56.473Z LIVE_CHECK attempt=4/5 status=200 version=0eeb504f57cd189dc977c4090fdd1caa5ff58e8b expected=0000000000000000000000000000000000000000
+2026-11-28T15:44:59.210Z LIVE_CHECK attempt=5/5 status=200 version=0eeb504f57cd189dc977c4090fdd1caa5ff58e8b expected=0000000000000000000000000000000000000000
+METRIC live_check_failed_at=1795880699212
+2026-11-28T15:44:59.213Z LIVE_CHECK_FAILED: rolling back
+2026-11-28T15:44:59.214Z ROLLBACK: moving alias live back to version 17
+METRIC alias_reverted_at=1795880701689
+2026-11-28T15:45:01.690Z ALIAS_REVERTED: live -> 17 (verified with get-alias)
+METRIC rollback_duration_ms=2477
+2026-11-28T15:45:01.693Z EXIT code=1 alias_state=reverted prev=17 new=18

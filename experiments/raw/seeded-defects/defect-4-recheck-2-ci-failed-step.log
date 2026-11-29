@@ -1,0 +1,84 @@
+﻿2026-11-28T13:26:22.2929667Z ##[group]Run pytest
+2026-11-28T13:26:22.2930089Z ^[[36;1mpytest^[[0m
+2026-11-28T13:26:22.2960415Z shell: /usr/bin/bash -e {0}
+2026-11-28T13:26:22.2960827Z env:
+2026-11-28T13:26:22.2961088Z   TRIVY_VERSION: 0.76.1
+2026-11-28T13:26:22.2961490Z   TRIVY_SHA256: e174dff2a6dba5e3ae41f8d0537a6324405bd08132497340304c6b20e0f16a1f
+2026-11-28T13:26:22.2962110Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-11-28T13:26:22.2962581Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib/pkgconfig
+2026-11-28T13:26:22.2963100Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-11-28T13:26:22.2963565Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-11-28T13:26:22.2964042Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-11-28T13:26:22.2964512Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib
+2026-11-28T13:26:22.2964875Z ##[endgroup]
+2026-11-28T13:26:25.7139409Z ============================= test session starts ==============================
+2026-11-28T13:26:25.7141076Z platform linux -- Python 3.12.16, pytest-9.1.1, pluggy-1.7.0
+2026-11-28T13:26:25.7141530Z rootdir: /home/runner/work/guarded-deploy/guarded-deploy
+2026-11-28T13:26:25.7141954Z configfile: pyproject.toml
+2026-11-28T13:26:25.7142288Z testpaths: tests
+2026-11-28T13:26:25.7142555Z plugins: anyio-4.15.1, cov-7.1.0
+2026-11-28T13:26:25.7142888Z collected 41 items
+2026-11-28T13:26:25.7143040Z 
+2026-11-28T13:26:26.6893842Z tests/test_api.py .........                                              [ 21%]
+2026-11-28T13:26:28.3164034Z tests/test_deploy_sh.py ........                                         [ 41%]
+2026-11-28T13:26:28.4129894Z tests/test_iam_no_wildcards.py .....F.................                   [ 97%]
+2026-11-28T13:26:28.5066076Z tests/test_smoke_event.py .                                              [100%]
+2026-11-28T13:26:28.5066685Z 
+2026-11-28T13:26:28.5066850Z =================================== FAILURES ===================================
+2026-11-28T13:26:28.5067410Z ______________ test_no_wildcard_iam_actions[infra/github_oidc.tf] ______________
+2026-11-28T13:26:28.5067930Z 
+2026-11-28T13:26:28.5068241Z path = PosixPath('/home/runner/work/guarded-deploy/guarded-deploy/infra/github_oidc.tf')
+2026-11-28T13:26:28.5068625Z 
+2026-11-28T13:26:28.5068877Z     @pytest.mark.parametrize("path", TF_FILES, ids=lambda p: str(p.relative_to(ROOT)))
+2026-11-28T13:26:28.5069475Z     def test_no_wildcard_iam_actions(path):
+2026-11-28T13:26:28.5070077Z >       assert wildcard_actions(path.read_text()) == []
+2026-11-28T13:26:28.5070651Z E       assert [(101, 'Action contains "*"')] == []
+2026-11-28T13:26:28.5071063Z E         
+2026-11-28T13:26:28.5071388Z E         Left contains one more item: (101, 'Action contains "*"')
+2026-11-28T13:26:28.5071832Z E         
+2026-11-28T13:26:28.5072066Z E         Full diff:
+2026-11-28T13:26:28.5072310Z E         - []
+2026-11-28T13:26:28.5072614Z E         + [
+2026-11-28T13:26:28.5072875Z E         +     (
+2026-11-28T13:26:28.5073141Z E         +         101,
+2026-11-28T13:26:28.5073444Z E         +         'Action contains "*"',
+2026-11-28T13:26:28.5073789Z E         +     ),
+2026-11-28T13:26:28.5074037Z E         + ]
+2026-11-28T13:26:28.5074161Z 
+2026-11-28T13:26:28.5074356Z tests/test_iam_no_wildcards.py:91: AssertionError
+2026-11-28T13:26:28.5074786Z =============================== warnings summary ===============================
+2026-11-28T13:26:28.5075460Z ../../../../../opt/hostedtoolcache/Python/3.12.16/arm64/lib/python3.12/site-packages/fastapi/testclient.py:1
+2026-11-28T13:26:28.5076816Z   /opt/hostedtoolcache/Python/3.12.16/arm64/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+2026-11-28T13:26:28.5077822Z     from starlette.testclient import TestClient as TestClient  # noqa
+2026-11-28T13:26:28.5078183Z 
+2026-11-28T13:26:28.5078493Z ../../../../../opt/hostedtoolcache/Python/3.12.16/arm64/lib/python3.12/site-packages/mangum/adapter.py:65
+2026-11-28T13:26:28.5080002Z   /opt/hostedtoolcache/Python/3.12.16/arm64/lib/python3.12/site-packages/mangum/adapter.py:65: DeprecationWarning: There is no current event loop
+2026-11-28T13:26:28.5080869Z     asyncio.get_event_loop()
+2026-11-28T13:26:28.5081062Z 
+2026-11-28T13:26:28.5081383Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2026-11-28T13:26:28.5082083Z ================================ tests coverage ================================
+2026-11-28T13:26:28.5082543Z _______________ coverage: platform linux, python 3.12.16-final-0 _______________
+2026-11-28T13:26:28.5082926Z 
+2026-11-28T13:26:28.5083060Z Name                Stmts   Miss  Cover   Missing
+2026-11-28T13:26:28.5083428Z -------------------------------------------------
+2026-11-28T13:26:28.5083796Z app/__init__.py         0      0   100%
+2026-11-28T13:26:28.5084143Z app/main.py            30      0   100%
+2026-11-28T13:26:28.5084504Z app/repository.py      27      0   100%
+2026-11-28T13:26:28.5084839Z -------------------------------------------------
+2026-11-28T13:26:28.5085436Z TOTAL                  57      0   100%
+2026-11-28T13:26:28.5085853Z Required test coverage of 80.0% reached. Total coverage: 100.00%
+2026-11-28T13:26:28.5086353Z =========================== short test summary info ============================
+2026-11-28T13:26:28.5087167Z FAILED tests/test_iam_no_wildcards.py::test_no_wildcard_iam_actions[infra/github_oidc.tf] - assert [(101, 'Action contains "*"')] == []
+2026-11-28T13:26:28.5087792Z   
+2026-11-28T13:26:28.5088085Z   Left contains one more item: (101, 'Action contains "*"')
+2026-11-28T13:26:28.5088515Z   
+2026-11-28T13:26:28.5088720Z   Full diff:
+2026-11-28T13:26:28.5088956Z   - []
+2026-11-28T13:26:28.5089179Z   + [
+2026-11-28T13:26:28.5089408Z   +     (
+2026-11-28T13:26:28.5089699Z   +         101,
+2026-11-28T13:26:28.5089954Z   +         'Action contains "*"',
+2026-11-28T13:26:28.5090499Z   +     ),
+2026-11-28T13:26:28.5090794Z   + ]
+2026-11-28T13:26:28.5091108Z =================== 1 failed, 40 passed, 2 warnings in 2.84s ===================
+2026-11-28T13:26:28.6425812Z ##[error]Process completed with exit code 1.

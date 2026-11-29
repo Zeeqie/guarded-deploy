@@ -1,0 +1,51 @@
+test | Run pytest | ﻿2026-11-26T17:36:51.4555462Z ##[group]Run pytest
+test | Run pytest | 2026-11-26T17:36:51.4555912Z ^[[36;1mpytest^[[0m
+test | Run pytest | 2026-11-26T17:36:51.4586802Z shell: /usr/bin/bash -e {0}
+test | Run pytest | 2026-11-26T17:36:51.4587286Z env:
+test | Run pytest | 2026-11-26T17:36:51.4587571Z   TRIVY_VERSION: 0.76.1
+test | Run pytest | 2026-11-26T17:36:51.4588003Z   TRIVY_SHA256: e174dff2a6dba5e3ae41f8d0537a6324405bd08132497340304c6b20e0f16a1f
+test | Run pytest | 2026-11-26T17:36:51.4588516Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/arm64
+test | Run pytest | 2026-11-26T17:36:51.4589015Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib/pkgconfig
+test | Run pytest | 2026-11-26T17:36:51.4589547Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+test | Run pytest | 2026-11-26T17:36:51.4590004Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+test | Run pytest | 2026-11-26T17:36:51.4590495Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+test | Run pytest | 2026-11-26T17:36:51.4590934Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib
+test | Run pytest | 2026-11-26T17:36:51.4591290Z ##[endgroup]
+test | Run pytest | 2026-11-26T17:36:54.2396620Z ============================= test session starts ==============================
+test | Run pytest | 2026-11-26T17:36:54.2398323Z platform linux -- Python 3.12.16, pytest-9.1.1, pluggy-1.7.0
+test | Run pytest | 2026-11-26T17:36:54.2398828Z rootdir: /home/runner/work/guarded-deploy/guarded-deploy
+test | Run pytest | 2026-11-26T17:36:54.2399262Z configfile: pyproject.toml
+test | Run pytest | 2026-11-26T17:36:54.2399537Z testpaths: tests
+test | Run pytest | 2026-11-26T17:36:54.2399823Z plugins: cov-7.1.0, anyio-4.15.1
+test | Run pytest | 2026-11-26T17:36:54.2400174Z collected 18 items
+test | Run pytest | 2026-11-26T17:36:54.2400303Z 
+test | Run pytest | 2026-11-26T17:36:55.2613330Z tests/test_api.py .........                                              [ 50%]
+test | Run pytest | 2026-11-26T17:36:57.0203769Z tests/test_deploy_sh.py ........                                         [ 94%]
+test | Run pytest | 2026-11-26T17:36:57.0442389Z tests/test_smoke_event.py .
+test | Run pytest | 2026-11-26T17:36:57.0442853Z ERROR: Coverage failure: total of 73 is less than fail-under=80
+test | Run pytest | 2026-11-26T17:36:57.1245768Z                                                                          [100%]
+test | Run pytest | 2026-11-26T17:36:57.1246241Z 
+test | Run pytest | 2026-11-26T17:36:57.1246433Z =============================== warnings summary ===============================
+test | Run pytest | 2026-11-26T17:36:57.1247316Z ../../../../../opt/hostedtoolcache/Python/3.12.16/arm64/lib/python3.12/site-packages/fastapi/testclient.py:1
+test | Run pytest | 2026-11-26T17:36:57.1248605Z   /opt/hostedtoolcache/Python/3.12.16/arm64/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+test | Run pytest | 2026-11-26T17:36:57.1249869Z     from starlette.testclient import TestClient as TestClient  # noqa
+test | Run pytest | 2026-11-26T17:36:57.1250251Z 
+test | Run pytest | 2026-11-26T17:36:57.1250548Z ../../../../../opt/hostedtoolcache/Python/3.12.16/arm64/lib/python3.12/site-packages/mangum/adapter.py:65
+test | Run pytest | 2026-11-26T17:36:57.1251391Z   /opt/hostedtoolcache/Python/3.12.16/arm64/lib/python3.12/site-packages/mangum/adapter.py:65: DeprecationWarning: There is no current event loop
+test | Run pytest | 2026-11-26T17:36:57.1252123Z     asyncio.get_event_loop()
+test | Run pytest | 2026-11-26T17:36:57.1252290Z 
+test | Run pytest | 2026-11-26T17:36:57.1252555Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+test | Run pytest | 2026-11-26T17:36:57.1253087Z ================================ tests coverage ================================
+test | Run pytest | 2026-11-26T17:36:57.1253713Z _______________ coverage: platform linux, python 3.12.16-final-0 _______________
+test | Run pytest | 2026-11-26T17:36:57.1254008Z 
+test | Run pytest | 2026-11-26T17:36:57.1254145Z Name                Stmts   Miss  Cover   Missing
+test | Run pytest | 2026-11-26T17:36:57.1254535Z -------------------------------------------------
+test | Run pytest | 2026-11-26T17:36:57.1255201Z app/__init__.py         0      0   100%
+test | Run pytest | 2026-11-26T17:36:57.1255644Z app/main.py            30      0   100%
+test | Run pytest | 2026-11-26T17:36:57.1256042Z app/repository.py      27      0   100%
+test | Run pytest | 2026-11-26T17:36:57.1256368Z app/stats.py           21     21     0%   4-24
+test | Run pytest | 2026-11-26T17:36:57.1256774Z -------------------------------------------------
+test | Run pytest | 2026-11-26T17:36:57.1257104Z TOTAL                  78     21    73%
+test | Run pytest | 2026-11-26T17:36:57.1257575Z FAIL Required test coverage of 80.0% not reached. Total coverage: 73.08%
+test | Run pytest | 2026-11-26T17:36:57.1258043Z ======================== 18 passed, 2 warnings in 2.87s ========================
+test | Run pytest | 2026-11-26T17:36:57.2896858Z ##[error]Process completed with exit code 1.

@@ -1,0 +1,12 @@
+2026-11-26T17:40:42.8811391Z ##[group]Run scripts/deploy.sh
+METRIC deploy_started_at=1795714842895
+2026-11-26T17:40:42.896Z DEPLOY_START function=guarded-deploy alias=live image=guarded-deploy:29f78020c32bf8ac4c2bc0acd51f87f388ec345c
+2026-11-26T17:40:44.155Z PREV: alias live -> version 3
+2026-11-26T17:40:48.525Z PUBLISHED: version 4; waiting for it to be ready
+METRIC version_active_at=1795714863654
+2026-11-26T17:41:03.656Z ACTIVE: version 4
+2026-11-26T17:41:03.657Z SMOKE_START: invoking version 4 directly with health.json
+2026-11-26T17:41:09.664Z SMOKE_RESULT: function_error=none status=200 version=dev
+METRIC smoke_failed_at=1795714869666
+2026-11-26T17:41:09.667Z SMOKE_FAIL: version 4 not promoted; alias live untouched on 3
+2026-11-26T17:41:09.670Z EXIT code=1 alias_state=untouched prev=3 new=4
