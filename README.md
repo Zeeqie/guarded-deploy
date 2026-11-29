@@ -124,7 +124,7 @@ The top six. All of them, in "X over Y because…" form: [DECISIONS.md](DECISION
 ## Security
 
 - **No stored AWS keys.** CI never touches AWS. CD gets 1-hour credentials through OIDC, and the laptop uses `aws login`. No access key exists. The repo's only secret is the role ARN (`AWS_DEPLOY_ROLE_ARN`), which is an identifier, not a credential.
-- **The trust policy accepts only `main`, by immutable subject**, with `StringEquals` on both `aud` and `sub` ([infra/github_oidc.tf](infra/github_oidc.tf); [explainer](docs/learning/oidc-trust-policy.md)). Proven: a dispatch from another branch got `AccessDenied` (OIDC row above).
+- **The trust policy accepts only `main`, by immutable subject**, with `StringEquals` on both `aud` and `sub` ([infra/github_oidc.tf](infra/github_oidc.tf)). Proven: a dispatch from another branch got `AccessDenied` (OIDC row above).
 - **Least-privilege deploy role: 16 actions.** One is `ecr:GetAuthorizationToken`, which only accepts `Resource = "*"`. The other 15 are scoped to this ECR repo and this Lambda function. Wildcard actions are blocked twice in CI: custom Trivy check GD-0001 and [a text-scan test](tests/test_iam_no_wildcards.py).
 - **CD never runs Terraform**, so a compromised workflow can't change IAM, networking or the state bucket.
 - **The role ARN is a repo secret.** It isn't a credential, but it contains the account ID, and the credentials action echoes its inputs before masking ([incident](docs/incidents.md)).
@@ -153,9 +153,5 @@ Full write-ups with timelines: [docs/incidents.md](docs/incidents.md).
 - Automate the `AL2023_RELEASE` bump: a scheduled job that opens a PR when a new release appears.
 - Hash-pinned lockfiles (`pip-compile --generate-hashes`).
 - Clean up unused published Lambda versions (failed deploys stay published).
-
-## Learn the pipeline line by line
-
-[CI workflow](docs/learning/ci.yml.md) · [CD workflow](docs/learning/cd.yml.md) · [OIDC trust policy](docs/learning/oidc-trust-policy.md) · [Lambda alias](docs/learning/lambda-alias.md) · [deploy.sh: smoke test + rollback](docs/learning/deploy.sh.md)
 
 License: [MIT](LICENSE)
