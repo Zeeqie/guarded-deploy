@@ -3,6 +3,8 @@
 [![CI](https://github.com/Zeeqie/guarded-deploy/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/Zeeqie/guarded-deploy/actions/workflows/ci.yml?query=event%3Apull_request)
 [![CD](https://github.com/Zeeqie/guarded-deploy/actions/workflows/cd.yml/badge.svg?event=push)](https://github.com/Zeeqie/guarded-deploy/actions/workflows/cd.yml?query=event%3Apush)
 
+The CD badge shows push-triggered deploys only; the deliberate fault-injection runs are manual dispatches (see [Results](#results)).
+
 Every pull request is linted, tested and security-scanned. Every merge to `main` is built, deployed to AWS Lambda, smoke-tested before it gets traffic, checked again after, and **rolled back automatically** if either check fails. No AWS keys are stored anywhere.
 
 The app is a deliberately boring URL shortener (FastAPI on Lambda + DynamoDB). **The pipeline is the product.**
@@ -13,34 +15,38 @@ The app is a deliberately boring URL shortener (FastAPI on Lambda + DynamoDB). *
 
 ## Architecture
 
+**Pull request path** (`ci.yml`, required checks, enforced for admins too)
+
 ```mermaid
-flowchart TD
-    subgraph PR["Pull request (ci.yml): required checks, enforced for admins too"]
-        A[PR opened] --> L["lint: ruff + shellcheck"]
-        L --> T["test: pytest + moto, coverage ≥ 80%,<br/>deploy.sh fake-AWS harness, IAM wildcard text scan"]
-        T --> S["security: build prod image, Trivy image scan,<br/>Trivy fs (deps, secrets, IaC + custom check GD-0001)<br/>fail on HIGH/CRITICAL"]
-        S --> M[merge to main]
-    end
-
-    subgraph CD["Push to main (cd.yml + scripts/deploy.sh)"]
-        M --> O["OIDC: GitHub token → STS → 1-hour role creds<br/>(trust policy: main branch, immutable sub)"]
-        O --> E{"image :git-SHA<br/>already in ECR?"}
-        E -- no --> B["docker build --target prod (arm64)<br/>→ Trivy image gate → push"]
-        E -- yes --> P
-        B --> P["update-function-code --publish → version vN"]
-        P --> SM{"pre-traffic smoke test<br/>aws lambda invoke --qualifier vN<br/>/health == this SHA?"}
-        SM -- fail --> X1["SMOKE_FAIL: alias untouched on vN-1<br/>(no user ever hits vN)"]
-        SM -- pass --> AL["move alias live: vN-1 → vN"]
-        AL --> LC{"post-traffic live check<br/>curl public URL /health<br/>5 attempts, 2 s apart"}
-        LC -- pass --> OK["DEPLOY_OK"]
-        LC -- fail --> RB["ROLLBACK: alias live → vN-1<br/>then get-alias must equal vN-1"]
-        RB --> X2["ALIAS_REVERTED, run goes red"]
-    end
-
-    APIGW["API Gateway HTTP API<br/>(throttled)"] --> LIVE(("alias live"))
+flowchart LR
+    A[PR opened] --> L[Lint] --> T[Tests + coverage] --> S[Trivy scans] --> M[Merge to main]
 ```
 
-Infrastructure is Terraform (`bootstrap/` for the state bucket, `infra/` for everything else), applied from a laptop only. Lambda runs a container image from ECR (immutable tags, keep last 10). API Gateway routes to the `live` alias, so a deploy or a rollback is a single alias update.
+**Main path** (`cd.yml` + `scripts/deploy.sh`)
+
+```mermaid
+flowchart LR
+    P[Push to main] --> O[OIDC credentials] --> B[Build + scan] --> V[Publish vN] --> SM{Smoke test vN}
+    SM -- fail --> K[Alias stays vN-1]
+    SM -- pass --> AL[Move alias] --> LC{Live check}
+    LC -- pass --> OK[Deployed]
+    LC -- fail --> RB[Rollback to vN-1]
+```
+
+| Box | What actually runs |
+|---|---|
+| Lint | `ruff` (lint + format check), `shellcheck scripts/*.sh` |
+| Tests + coverage | `pytest` with moto (no AWS), coverage gate ≥ 80%, `deploy.sh` against a fake `aws` CLI, IAM wildcard text scan, experiment-evidence rebuild |
+| Trivy scans | build the `prod` image → `trivy image`; `trivy fs` for deps, secrets, IaC/Dockerfile misconfig + custom check GD-0001; fail on HIGH/CRITICAL |
+| OIDC credentials | GitHub OIDC token → STS `AssumeRoleWithWebIdentity` → 1-hour creds; trust policy accepts only `main`, by immutable `sub` |
+| Build + scan | skipped if `:<git-SHA>` is already in ECR (tags are immutable); else `docker build --target prod` (arm64, `--provenance=false`) → Trivy image gate → push |
+| Publish vN | `aws lambda update-function-code --publish` → new version vN |
+| Smoke test vN | `aws lambda invoke --qualifier vN` with a `GET /health` event; `/health` must report this SHA. Fail → `SMOKE_FAIL`, alias never touched, no user sees vN |
+| Move alias | `update-alias live`: vN-1 → vN |
+| Live check | `curl` the public URL `/health`, 5 attempts, 2 s apart |
+| Rollback to vN-1 | `update-alias live` → vN-1, then `get-alias` must equal vN-1; the run goes red (`ALIAS_REVERTED`) |
+
+Infrastructure is Terraform (`bootstrap/` for the state bucket, `infra/` for everything else), applied from a laptop only. Lambda runs a container image from ECR (immutable tags, keep last 10). API Gateway (throttled) routes to the `live` alias, so a deploy or a rollback is a single alias update.
 
 ## Quickstart
 
