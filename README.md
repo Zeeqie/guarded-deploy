@@ -9,6 +9,16 @@ Every pull request is linted, tested and security-scanned. Every merge to `main`
 
 The app is a deliberately boring URL shortener (FastAPI on Lambda + DynamoDB). **The pipeline is the product.**
 
+## Demo
+
+**A bad PR goes red in CI.** The failing test is caught by the `test` job, and the PR can't merge ([CI run](https://github.com/Zeeqie/guarded-deploy/actions/runs/46263418717)).
+
+![A PR with a failing test: lint passes, the test job fails, security is skipped](docs/demo/ci-red.gif)
+
+**A release rolls back on its own.** The new version takes traffic, its live check fails (injected on purpose), and the alias goes back to the previous version. Left: CD log. Right: the public `/health` polled once per second. Exposure: 13.936 s; rollback: 2.440 s ([CD run](https://github.com/Zeeqie/guarded-deploy/actions/runs/46264684924); how these were measured, and how the GIFs were made: [docs/demo](docs/demo/README.md)).
+
+![CD log and a /health poller: the version flips to the new SHA, then back to the previous one](docs/demo/rollback.gif)
+
 ## Problem
 
 "Merge and hope" deploys fail in three ways: bad code reaches users before anyone notices, rollback is a manual, untested procedure, and the pipeline holds long-lived cloud keys that are one leak away from a compromised account. This project closes all three, and measures how well it does so with real runs rather than claims.
