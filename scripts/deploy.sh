@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Deploy one image to Lambda, gated by a pre-traffic smoke test and a post-traffic live
-# check, with automatic rollback of alias "live". Explained in docs/learning/deploy.sh.md.
+# check, with automatic rollback of alias "live". Design notes: README.md and DECISIONS.md.
 #
 # Required env: FUNCTION_NAME, IMAGE_URI, GIT_SHA, API_URL (plus AWS creds + AWS_REGION).
 # Optional env: ALIAS (default live), INJECT_LIVE_CHECK_FAILURE (default false).

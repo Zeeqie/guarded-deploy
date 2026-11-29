@@ -1,4 +1,4 @@
-"""Summarise Checkpoint 3E trials from experiments/raw/trials/<NN>-<K>/.
+"""Summarise the rollback and lead-time trials (2026-11-28) from experiments/raw/trials/<NN>-<K>/.
 
 Usage (repo root):  python3 -I experiments/analyze_trials.py [raw_dir]
 Stdlib only, no network: the same raw files always give the same output.

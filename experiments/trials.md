@@ -1,6 +1,6 @@
-# Rollback + lead-time trials (Checkpoint 3E, 2026-11-28)
+# Rollback and lead-time trials (2026-11-28)
 
-Option A from the 3E design. Every trial is a one-line PR to `experiments/trials/log.txt`, so every trial deploys a SHA that has never been deployed before:
+Every trial is a one-line PR to `experiments/trials/log.txt`, so every trial deploys a SHA that has never been deployed before:
 
 - **L (lead time):** normal merge. The push-triggered CD run deploys it.
 - **R (rollback):** merge with `[skip ci]` in the subject. The runner checks that no CD run started, then dispatches `cd.yml` with `inject_live_check_failure=true`. The alias moves to the new version, the live check is forced to fail, and the alias reverts to PREV.
@@ -50,7 +50,7 @@ Discarded trials: 1
 - n is small (10 and 5), from one runner type on one day. These are medians of this setup, not benchmarks.
 
 ## Deviations, all recorded
-- **Trial 5, attempt 1 aborted** in its precheck: a GitHub API i/o timeout from the laptop, with no side effects (no branch, PR, push or dispatch; verified). It's kept as `raw/trials/05-L-attempt1/` and listed as discarded above. The runner was then hardened: read-only lookups retry up to 3 times (2/5/10 s, logged), writes are never retried, and an ERR trap records the failing line, command and exit code. It resumed at trial 5. Retries actually used afterwards: 0 (`grep -c RETRY raw/trials/runner-log-trials-05-15.txt`).
+- **Trial 5, attempt 1 aborted** in its precheck: a GitHub API i/o timeout from the laptop, with no side effects (no branch, PR, push or dispatch; verified). It's kept as `raw/trials/05-L-attempt1/` and listed as discarded above. The runner was then hardened: read-only lookups retry up to 3 times (2/5/10 s, logged), writes are never retried, and an ERR trap records the failing line, command and exit code. The run continued from trial 5. Retries actually used afterwards: 0 (`grep -c RETRY raw/trials/runner-log-trials-05-15.txt`).
 - **One non-trial merge between trials 4 and 5** ([PR #21](https://github.com/Zeeqie/guarded-deploy/pull/21), the runner change) was merged with `[skip ci]`, so nothing was deployed and live stayed on trial 4's PREV.
 - **`[skip ci]` checked on all 5 R trials:** no push-triggered CD run for any R merge (`skip_ci_confirmed` in each `trial.env`).
 - **Version numbers jump by 2 after each R**, because the version that failed its injected live check stays published but unused.

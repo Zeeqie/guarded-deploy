@@ -240,3 +240,8 @@ override.tf.json
 # these files (tests/test_experiment_evidence.py). Without this, *.log above hid every
 # deploy-sh.log and a fresh clone reported n=0.
 !experiments/raw/**
+
+# Local working notes and assistant instructions: kept outside version control.
+CLAUDE.md
+CLAUDE.local.md
+docs/learning/

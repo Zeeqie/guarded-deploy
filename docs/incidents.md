@@ -4,7 +4,7 @@ One entry per production-affecting or pipeline-blocking event. Times are UTC and
 
 ## 2026-11-26: first CD run failed closed (OIDC `sub` mismatch)
 
-**Impact: none.** The pipeline failed *before* getting any AWS credentials. Nothing was built, pushed, or deployed. `live` stayed on v1 (`aws lambda get-alias`), and `/health` kept returning 200 with the Day 2 bootstrap SHA throughout. Users were never exposed to a broken version.
+**Impact: none.** The pipeline failed *before* getting any AWS credentials. Nothing was built, pushed, or deployed. `live` stayed on v1 (`aws lambda get-alias`), and `/health` kept returning 200 with the bootstrap SHA throughout. Users were never exposed to a broken version.
 
 **Timeline** (GitHub run 45826414969 via `gh run view --json`/`--log`; CloudTrail `lookup-events`)
 
@@ -25,7 +25,7 @@ repo:Zeeqie@260482962/guarded-deploy@1431477050:ref:refs/heads/main   <- sent (C
 repo:Zeeqie/guarded-deploy:ref:refs/heads/main                        <- trust policy required
 ```
 
-The Day 2 trust policy assumed the classic `sub` format without checking this repo's setting. `StringEquals` did exactly its job and rejected the mismatch.
+The original trust policy assumed the classic `sub` format without checking this repo's setting. `StringEquals` did exactly its job and rejected the mismatch.
 
 **Fix.** The trust policy's `sub` is now the exact claim from CloudTrail, still `StringEquals`, with `aud` unchanged (`infra/github_oidc.tf`, variable `github_oidc_subject_repo`).
 
@@ -39,7 +39,7 @@ The Day 2 trust policy assumed the classic `sub` format without checking this re
 
 ## 2026-11-29: published results could not be reproduced from the repo (`*.log` gitignored)
 
-**Impact: no users or deploys affected; the credibility of every published number was.** Found by the project owner reviewing Checkpoint 3E: on a fresh clone, `python3 -I experiments/analyze_trials.py` returned **n=0** for lead time, rollback and exposure (all 15 trials discarded: `no deploy-sh.log`). `seeded_defects_table.py` crashed (`FileNotFoundError` on `defect-6-deploy-sh.log`).
+**Impact: no users or deploys affected; the credibility of every published number was.** Found by the project owner reviewing the trial results: on a fresh clone, `python3 -I experiments/analyze_trials.py` returned **n=0** for lead time, rollback and exposure (all 15 trials discarded: `no deploy-sh.log`). `seeded_defects_table.py` crashed (`FileNotFoundError` on `defect-6-deploy-sh.log`).
 
 **Timeline** (`git log --diff-filter=A --format='%h %cI %s'`, times converted to UTC)
 

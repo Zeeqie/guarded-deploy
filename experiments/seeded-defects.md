@@ -1,4 +1,4 @@
-# Seeded defects + OIDC negative test (Checkpoint 3D, 2026-11-26)
+# Seeded-defect experiment + OIDC negative test (2026-11-26)
 
 Each defect was planted on its own branch from main `e5f63ad` to check whether the pipeline catches it, and at which stage. #1–#5 were never merged. #6 was merged on purpose, because only CD can catch it. All numbers come from the raw files in [`raw/seeded-defects/`](raw/seeded-defects/). The table below is the output of `python3 -I experiments/seeded_defects_table.py` (definitions in its docstring).
 

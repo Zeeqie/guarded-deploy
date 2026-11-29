@@ -77,7 +77,7 @@ resource "aws_lambda_function" "app" {
   ]
 }
 
-# The public URL points here, never at a raw version. See docs/learning/lambda-alias.md.
+# The public URL points here, never at a raw version.
 resource "aws_lambda_alias" "live" {
   name             = "live"
   function_name    = aws_lambda_function.app.function_name
