@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checkpoint 3E trials (option A). Usage: experiments/run_trials.sh "L R L R ..." [first_n]
+# Rollback and lead-time trials (2026-11-28). Usage: experiments/run_trials.sh "L R L R ..." [first_n]
 #
 #   L = trivial PR, normal merge -> push-triggered CD deploys it   (one lead-time sample)
 #   R = trivial PR, merge with "[skip ci]" -> confirm NO CD run started -> dispatch CD with
@@ -17,7 +17,7 @@
 # either: a flaky live endpoint is a finding, not noise.
 # Any unexpected failure triggers on_err(): failing line, command and exit code are written to
 # that trial's trial.env, then the run stops.
-# Resume after an R trial with EXPECT_LAST_CD=failure (the injected run is red by design).
+# To continue after an R trial, run with EXPECT_LAST_CD=failure (the injected run is red by design).
 # Raw data per trial: $TRIALS_RAW_DIR/<NN>-<K>/, OUTSIDE the repo during the run (the clean-tree
 # precheck would fail otherwise); copy to experiments/raw/trials/ afterwards. No account ID in it.
 set -Eeuo pipefail # -E: functions and subshells inherit the ERR trap
@@ -137,7 +137,7 @@ trivial_pr() { # creates, CI-gates and merges a one-line PR; sets MERGE_SHA, MER
   git push -q -u origin "$branch" 2>/dev/null
   PR_URL="$(gh pr create --repo "$REPO" --base main --head "$branch" \
     --title "chore: experiment trial ${N} (${kind})" \
-    --body $'Checkpoint 3E trial (one-line change to experiments/trials/log.txt).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)' | tail -1)"
+    --body $'Rollback/lead-time trial (one-line change to experiments/trials/log.txt).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)' | tail -1)"
   local head ci
   head="$(git rev-parse HEAD)"
   ci="$(find_run CI "$head" pull_request 120)" || die "no CI run for PR head"

@@ -15,7 +15,7 @@
 #   service: iam
 #   severity: HIGH
 #   short_code: no-wildcard-actions
-#   recommended_action: List the exact actions the principal needs (see docs/learning/oidc-trust-policy.md).
+#   recommended_action: List the exact actions the principal needs.
 #   input:
 #     selector:
 #       - type: cloud

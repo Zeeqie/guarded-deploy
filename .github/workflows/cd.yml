@@ -1,6 +1,6 @@
 name: CD
 
-# Explained in docs/learning/cd.yml.md.
+# Design notes: README.md (Architecture) and DECISIONS.md.
 # Never runs Terraform (infra is applied from the laptop) and never uses `environment:`
 # (it would change the OIDC sub claim the deploy role's trust policy pins).
 

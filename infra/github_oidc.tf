@@ -1,5 +1,5 @@
 # ---------------- GitHub Actions -> AWS via OIDC (no stored keys) ----------------
-# See docs/learning/oidc-trust-policy.md.
+# Why the sub claim is pinned exactly: DECISIONS.md and docs/incidents.md.
 
 resource "aws_iam_openid_connect_provider" "github" {
   url            = "https://token.actions.githubusercontent.com"
