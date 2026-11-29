@@ -1,0 +1,40 @@
+﻿2026-11-26T17:47:04.8410148Z ##[group]Run aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd
+2026-11-26T17:47:04.8411112Z with:
+2026-11-26T17:47:04.8412240Z   role-to-assume: ***
+2026-11-26T17:47:04.8412699Z   aws-region: ap-southeast-1
+2026-11-26T17:47:04.8413585Z   role-session-name: cd-45870598270-1
+2026-11-26T17:47:04.8414211Z   mask-aws-account-id: true
+2026-11-26T17:47:04.8414658Z   audience: sts.amazonaws.com
+2026-11-26T17:47:04.8415113Z env:
+2026-11-26T17:47:04.8415501Z   AWS_REGION: ap-southeast-1
+2026-11-26T17:47:04.8415904Z   FUNCTION_NAME: guarded-deploy
+2026-11-26T17:47:04.8416431Z   ECR_REPOSITORY: guarded-deploy
+2026-11-26T17:47:04.8416857Z   TRIVY_VERSION: 0.76.1
+2026-11-26T17:47:04.8417464Z   TRIVY_SHA256: e174dff2a6dba5e3ae41f8d0537a6324405bd08132497340304c6b20e0f16a1f
+2026-11-26T17:47:04.8418062Z ##[endgroup]
+2026-11-26T17:47:05.0510868Z Assuming role with OIDC
+2026-11-26T17:47:05.8217570Z Retry AssumeRole: attempt 1 of 12 failed: Could not assume role with OIDC: Not authorized to perform sts:AssumeRoleWithWebIdentity. Retrying after 4ms.
+2026-11-26T17:47:05.8261640Z Assuming role with OIDC
+2026-11-26T17:47:06.0573216Z Retry AssumeRole: attempt 2 of 12 failed: Could not assume role with OIDC: Not authorized to perform sts:AssumeRoleWithWebIdentity. Retrying after 43ms.
+2026-11-26T17:47:06.1008906Z Assuming role with OIDC
+2026-11-26T17:47:06.3319767Z Retry AssumeRole: attempt 3 of 12 failed: Could not assume role with OIDC: Not authorized to perform sts:AssumeRoleWithWebIdentity. Retrying after 20ms.
+2026-11-26T17:47:06.3524553Z Assuming role with OIDC
+2026-11-26T17:47:06.5833165Z Retry AssumeRole: attempt 4 of 12 failed: Could not assume role with OIDC: Not authorized to perform sts:AssumeRoleWithWebIdentity. Retrying after 399ms.
+2026-11-26T17:47:07.2143306Z Assuming role with OIDC
+2026-11-26T17:47:07.2144357Z Retry AssumeRole: attempt 5 of 12 failed: Could not assume role with OIDC: Not authorized to perform sts:AssumeRoleWithWebIdentity. Retrying after 452ms.
+2026-11-26T17:47:07.6675011Z Assuming role with OIDC
+2026-11-26T17:47:07.8985979Z Retry AssumeRole: attempt 6 of 12 failed: Could not assume role with OIDC: Not authorized to perform sts:AssumeRoleWithWebIdentity. Retrying after 728ms.
+2026-11-26T17:47:08.6280266Z Assuming role with OIDC
+2026-11-26T17:47:08.8584109Z Retry AssumeRole: attempt 7 of 12 failed: Could not assume role with OIDC: Not authorized to perform sts:AssumeRoleWithWebIdentity. Retrying after 2532ms.
+2026-11-26T17:47:11.3934438Z Assuming role with OIDC
+2026-11-26T17:47:11.6241738Z Retry AssumeRole: attempt 8 of 12 failed: Could not assume role with OIDC: Not authorized to perform sts:AssumeRoleWithWebIdentity. Retrying after 1600ms.
+2026-11-26T17:47:13.2254007Z Assuming role with OIDC
+2026-11-26T17:47:13.4555158Z Retry AssumeRole: attempt 9 of 12 failed: Could not assume role with OIDC: Not authorized to perform sts:AssumeRoleWithWebIdentity. Retrying after 684ms.
+2026-11-26T17:47:14.1399143Z Assuming role with OIDC
+2026-11-26T17:47:14.3710570Z Retry AssumeRole: attempt 10 of 12 failed: Could not assume role with OIDC: Not authorized to perform sts:AssumeRoleWithWebIdentity. Retrying after 11954ms.
+2026-11-26T17:47:26.3304448Z Assuming role with OIDC
+2026-11-26T17:47:26.5646715Z Retry AssumeRole: attempt 11 of 12 failed: Could not assume role with OIDC: Not authorized to perform sts:AssumeRoleWithWebIdentity. Retrying after 674ms.
+2026-11-26T17:47:27.2398767Z Assuming role with OIDC
+2026-11-26T17:47:27.4701664Z Retry AssumeRole: attempt 12 of 12 failed: Could not assume role with OIDC: Not authorized to perform sts:AssumeRoleWithWebIdentity. Retrying after 92918ms.
+2026-11-26T17:47:27.4703048Z Retry AssumeRole: reached max retries (12); giving up.
+2026-11-26T17:47:27.4724961Z ##[error]Could not assume role with OIDC: Not authorized to perform sts:AssumeRoleWithWebIdentity

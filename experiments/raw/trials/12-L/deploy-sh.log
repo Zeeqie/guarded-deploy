@@ -1,0 +1,17 @@
+METRIC deploy_started_at=1795881265753
+2026-11-28T15:54:25.754Z DEPLOY_START function=guarded-deploy alias=live image=guarded-deploy:6c812db3b178c230e054d78b0d624a7cdae79705
+2026-11-28T15:54:27.021Z PREV: alias live -> version 19
+2026-11-28T15:54:31.212Z PUBLISHED: version 20; waiting for it to be ready
+METRIC version_active_at=1795881286202
+2026-11-28T15:54:46.203Z ACTIVE: version 20
+2026-11-28T15:54:46.204Z SMOKE_START: invoking version 20 directly with health.json
+2026-11-28T15:54:49.508Z SMOKE_RESULT: function_error=none status=200 version=6c812db3b178c230e054d78b0d624a7cdae79705
+METRIC smoke_passed_at=1795881289509
+2026-11-28T15:54:49.510Z SMOKE_PASS: version 20 reports 6c812db3b178c230e054d78b0d624a7cdae79705
+METRIC alias_moved_at=1795881290638
+2026-11-28T15:54:50.640Z ALIAS_MOVED: live 19 -> 20
+2026-11-28T15:54:51.286Z LIVE_CHECK attempt=1/5 status=200 version=6c812db3b178c230e054d78b0d624a7cdae79705 expected=6c812db3b178c230e054d78b0d624a7cdae79705
+METRIC live_check_passed_at=1795881291288
+METRIC deploy_duration_ms=25535
+2026-11-28T15:54:51.289Z DEPLOY_OK: live -> version 20 serving 6c812db3b178c230e054d78b0d624a7cdae79705
+2026-11-28T15:54:51.291Z EXIT code=0 alias_state=verified prev=19 new=20

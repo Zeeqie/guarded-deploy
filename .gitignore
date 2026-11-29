@@ -235,3 +235,8 @@ override.tf.json
 
 # macOS Finder metadata
 .DS_Store
+
+# Experiment evidence IS committed, logs included: the results tables are rebuilt from
+# these files (tests/test_experiment_evidence.py). Without this, *.log above hid every
+# deploy-sh.log and a fresh clone reported n=0.
+!experiments/raw/**

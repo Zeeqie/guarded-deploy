@@ -1,0 +1,145 @@
+security | Trivy image scan | ﻿2026-11-26T17:37:40.0588720Z ##[group]Run trivy image --severity HIGH,CRITICAL --exit-code 1 guarded-deploy:ci
+security | Trivy image scan | 2026-11-26T17:37:40.0589462Z ^[[36;1mtrivy image --severity HIGH,CRITICAL --exit-code 1 guarded-deploy:ci^[[0m
+security | Trivy image scan | 2026-11-26T17:37:40.0620696Z shell: /usr/bin/bash -e {0}
+security | Trivy image scan | 2026-11-26T17:37:40.0621425Z env:
+security | Trivy image scan | 2026-11-26T17:37:40.0621677Z   TRIVY_VERSION: 0.76.1
+security | Trivy image scan | 2026-11-26T17:37:40.0622113Z   TRIVY_SHA256: e174dff2a6dba5e3ae41f8d0537a6324405bd08132497340304c6b20e0f16a1f
+security | Trivy image scan | 2026-11-26T17:37:40.0622644Z ##[endgroup]
+security | Trivy image scan | 2026-11-26T17:37:40.1221827Z 2026-11-26T17:37:40Z
+security | Trivy image scan | 2026-11-26T17:37:40.1222417Z 2026-11-26T17:37:40Z
+security | Trivy image scan | 2026-11-26T17:37:40.1223312Z 2026-11-26T17:37:40Z
+security | Trivy image scan | 2026-11-26T17:37:45.5469806Z 29.38 MiB / 138.44 MiB [------------>_______________________________________________] 21.22% ? p/s ?61.31 MiB / 138.44 MiB [-------------------------->_________________________________] 44.28% ? p/s ?104.17 MiB / 138.44 MiB [-------------------------------------------->______________] 75.24% ? p/s ?138.44 MiB / 138.44 MiB [------------------------------------------->] 100.00% 181.59 MiB p/s ETA 0s138.44 MiB / 138.44 MiB [------------------------------------------->] 100.00% 181.59 MiB p/s ETA 0s138.44 MiB / 138.44 MiB [------------------------------------------->] 100.00% 181.59 MiB p/s ETA 0s138.44 MiB / 138.44 MiB [------------------------------------------->] 100.00% 169.87 MiB p/s ETA 0s138.44 MiB / 138.44 MiB [------------------------------------------->] 100.00% 169.87 MiB p/s ETA 0s138.44 MiB / 138.44 MiB [------------------------------------------->] 100.00% 169.87 MiB p/s ETA 0s138.44 MiB / 138.44 MiB [------------------------------------------->] 100.00% 158.91 MiB p/s ETA 0s138.44 MiB / 138.44 MiB [------------------------------------------->] 100.00% 158.91 MiB p/s ETA 0s138.44 MiB / 138.44 MiB [------------------------------------------->] 100.00% 158.91 MiB p/s ETA 0s138.44 MiB / 138.44 MiB [------------------------------------------->] 100.00% 148.66 MiB p/s ETA 0s138.44 MiB / 138.44 MiB [------------------------------------------->] 100.00% 148.66 MiB p/s ETA 0s138.44 MiB / 138.44 MiB [------------------------------------------->] 100.00% 148.66 MiB p/s ETA 0s138.44 MiB / 138.44 MiB [------------------------------------------->] 100.00% 139.07 MiB p/s ETA 0s138.44 MiB / 138.44 MiB [------------------------------------------->] 100.00% 139.07 MiB p/s ETA 0s138.44 MiB / 138.44 MiB [------------------------------------------->] 100.00% 139.07 MiB p/s ETA 0s138.44 MiB / 138.44 MiB [------------------------------------------->] 100.00% 130.10 MiB p/s ETA 0s138.44 MiB / 138.44 MiB [-----------------------------------------------] 100.00% 38.16 MiB p/s 3.8s2026-11-26T17:37:45Z
+security | Trivy image scan | 2026-11-26T17:37:45.5821476Z 2026-11-26T17:37:45Z
+security | Trivy image scan | 2026-11-26T17:37:45.5823802Z 2026-11-26T17:37:45Z
+security | Trivy image scan | 2026-11-26T17:37:45.5824486Z 2026-11-26T17:37:45Z
+security | Trivy image scan | 2026-11-26T17:37:45.5825319Z 2026-11-26T17:37:45Z
+security | Trivy image scan | 2026-11-26T17:37:54.7479443Z 2026-11-26T17:37:54Z
+security | Trivy image scan | 2026-11-26T17:37:54.9100003Z 2026-11-26T17:37:54Z
+security | Trivy image scan | 2026-11-26T17:37:54.9101263Z 2026-11-26T17:37:54Z
+security | Trivy image scan | 2026-11-26T17:37:54.9147945Z 2026-11-26T17:37:54Z
+security | Trivy image scan | 2026-11-26T17:37:54.9149390Z 2026-11-26T17:37:54Z
+security | Trivy image scan | 2026-11-26T17:37:54.9777839Z 2026-11-26T17:37:54Z
+security | Trivy image scan | 2026-11-26T17:37:54.9781624Z 
+security | Trivy image scan | 2026-11-26T17:37:54.9782249Z Report Summary
+security | Trivy image scan | 2026-11-26T17:37:54.9783080Z 
+security | Trivy image scan | 2026-11-26T17:37:54.9784116Z ┌──────────────────────────────────────────────────────────────────────────────────┬────────────┬─────────────────┬─────────┐
+security | Trivy image scan | 2026-11-26T17:37:54.9786128Z │                                      Target                                      │    Type    │ Vulnerabilities │ Secrets │
+security | Trivy image scan | 2026-11-26T17:37:54.9787399Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9788606Z │ guarded-deploy:ci (amazon 2023.12.20260914 (Amazon Linux))                       │   amazon   │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9789661Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9790818Z │ var/lang/lib/python3.12/site-packages/awslambdaric-4.2.2.dist-info/METADATA      │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9791796Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9792853Z │ var/lang/lib/python3.12/site-packages/boto3-1.42.97.dist-info/METADATA           │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9793774Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9794814Z │ var/lang/lib/python3.12/site-packages/botocore-1.42.97.dist-info/METADATA        │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9795762Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9796641Z │ var/lang/lib/python3.12/site-packages/jmespath-1.0.1.dist-info/METADATA          │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9797916Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9798781Z │ var/lang/lib/python3.12/site-packages/pip-25.0.1.dist-info/METADATA              │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9799806Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9800233Z 
+security | Trivy image scan | 2026-11-26T17:37:54.9800433Z 📣 ^[[34mNotices:^[[0m
+security | Trivy image scan | 2026-11-26T17:37:54.9800790Z   - Version 0.76.2 of Trivy is now available, current version is 0.76.1
+security | Trivy image scan | 2026-11-26T17:37:54.9801189Z 
+security | Trivy image scan | 2026-11-26T17:37:54.9801436Z To suppress version checks, run Trivy scans with the --skip-version-check flag
+security | Trivy image scan | 2026-11-26T17:37:54.9801783Z 
+security | Trivy image scan | 2026-11-26T17:37:54.9802296Z │ var/lang/lib/python3.12/site-packages/python_dateutil-2.9.0.post0.dist-info/MET- │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9803648Z │ ADATA                                                                            │            │                 │         │
+security | Trivy image scan | 2026-11-26T17:37:54.9804405Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9805473Z │ var/lang/lib/python3.12/site-packages/s3transfer-0.16.0.dist-info/METADATA       │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9806462Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9807955Z │ var/lang/lib/python3.12/site-packages/simplejson-4.2.0.dist-info/METADATA        │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9809051Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9809867Z │ var/lang/lib/python3.12/site-packages/six-1.17.0.dist-info/METADATA              │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9810768Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9811734Z │ var/lang/lib/python3.12/site-packages/snapshot_restore_py-1.0.0.dist-info/METAD- │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9812635Z │ ATA                                                                              │            │                 │         │
+security | Trivy image scan | 2026-11-26T17:37:54.9813436Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9814422Z │ var/lang/lib/python3.12/site-packages/urllib3-2.8.0.dist-info/METADATA           │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9815301Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9816200Z │ var/lang/lib/python3.12/test/test_importlib/data/example-21.12-py3.6.egg         │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9817632Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9818629Z │ var/task/annotated_doc-0.0.5.dist-info/METADATA                                  │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9819609Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9820461Z │ var/task/annotated_types-0.8.0.dist-info/METADATA                                │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9821458Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9822256Z │ var/task/anyio-4.15.1.dist-info/METADATA                                         │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9823151Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9824036Z │ var/task/boto3-1.43.118.dist-info/METADATA                                       │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9824897Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9825834Z │ var/task/botocore-1.43.118.dist-info/METADATA                                    │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9826921Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9827745Z │ var/task/fastapi-0.162.0.dist-info/METADATA                                      │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9828788Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9829804Z │ var/task/idna-3.20.dist-info/METADATA                                            │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9830966Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9831749Z │ var/task/jmespath-1.1.0.dist-info/METADATA                                       │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9832561Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9833467Z │ var/task/mangum-0.22.0.dist-info/METADATA                                        │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9834413Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9835327Z │ var/task/opentelemetry_api-1.45.1.dist-info/METADATA                             │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9836214Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9837205Z │ var/task/pydantic-2.14.1.dist-info/METADATA                                      │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9838330Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9839197Z │ var/task/pydantic_core-2.50.1.dist-info/METADATA                                 │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9840184Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9841069Z │ var/task/python_dateutil-2.9.0.post0.dist-info/METADATA                          │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9842041Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9843248Z │ var/task/s3transfer-0.19.3.dist-info/METADATA                                    │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9844566Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9845677Z │ var/task/six-1.17.0.dist-info/METADATA                                           │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9846555Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9848053Z │ var/task/starlette-1.10.0.dist-info/METADATA                                     │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9849005Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9850055Z │ var/task/typing_extensions-4.16.0.dist-info/METADATA                             │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9851064Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9851900Z │ var/task/typing_inspection-0.4.4.dist-info/METADATA                              │ python-pkg │        0        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9852842Z ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9853714Z │ var/task/urllib3-2.5.0.dist-info/METADATA                                        │ python-pkg │        6        │    -    │
+security | Trivy image scan | 2026-11-26T17:37:54.9854575Z └──────────────────────────────────────────────────────────────────────────────────┴────────────┴─────────────────┴─────────┘
+security | Trivy image scan | 2026-11-26T17:37:54.9855151Z Legend:
+security | Trivy image scan | 2026-11-26T17:37:54.9855378Z - '-': Not scanned
+security | Trivy image scan | 2026-11-26T17:37:54.9855687Z - '0': Clean (no security findings detected)
+security | Trivy image scan | 2026-11-26T17:37:54.9855955Z 
+security | Trivy image scan | 2026-11-26T17:37:54.9855992Z 
+security | Trivy image scan | 2026-11-26T17:37:54.9856094Z For OSS Maintainers: VEX Notice
+security | Trivy image scan | 2026-11-26T17:37:54.9856370Z --------------------------------
+security | Trivy image scan | 2026-11-26T17:37:54.9857529Z If you're an OSS maintainer and Trivy has detected vulnerabilities in your project that you believe are not actually exploitable, consider issuing a VEX (Vulnerability Exploitability eXchange) statement.
+security | Trivy image scan | 2026-11-26T17:37:54.9858793Z VEX allows you to communicate the actual status of vulnerabilities in your project, improving security transparency and reducing false positives for your users.
+security | Trivy image scan | 2026-11-26T17:37:54.9859813Z Learn more and start using VEX: https://trivy.dev/docs/v0.76/guide/supply-chain/vex/repo#publishing-vex-documents
+security | Trivy image scan | 2026-11-26T17:37:54.9860302Z 
+security | Trivy image scan | 2026-11-26T17:37:54.9860509Z To disable this notice, set the TRIVY_DISABLE_VEX_NOTICE environment variable.
+security | Trivy image scan | 2026-11-26T17:37:54.9861054Z 
+security | Trivy image scan | 2026-11-26T17:37:54.9861058Z 
+security | Trivy image scan | 2026-11-26T17:37:54.9861153Z Python (python-pkg)
+security | Trivy image scan | 2026-11-26T17:37:54.9861473Z ===================
+security | Trivy image scan | 2026-11-26T17:37:54.9861706Z Total: 6 (HIGH: 6, CRITICAL: 0)
+security | Trivy image scan | 2026-11-26T17:37:54.9862024Z 
+security | Trivy image scan | 2026-11-26T17:37:54.9862743Z ┌────────────────────┬────────────────┬──────────┬────────┬───────────────────┬───────────────┬─────────────────────────────────────────────────────────────┐
+security | Trivy image scan | 2026-11-26T17:37:54.9863724Z │      Library       │ Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                            Title                            │
+security | Trivy image scan | 2026-11-26T17:37:54.9864762Z ├────────────────────┼────────────────┼──────────┼────────┼───────────────────┼───────────────┼─────────────────────────────────────────────────────────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9865768Z │ urllib3 (METADATA) │ CVE-2025-66418 │ HIGH     │ fixed  │ 2.5.0             │ 2.6.0         │ urllib3: urllib3: Unbounded decompression chain leads to    │
+security | Trivy image scan | 2026-11-26T17:37:54.9867022Z │                    │                │          │        │                   │               │ resource exhaustion                                         │
+security | Trivy image scan | 2026-11-26T17:37:54.9868058Z │                    │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2025-66418                  │
+security | Trivy image scan | 2026-11-26T17:37:54.9868988Z │                    ├────────────────┤          │        │                   │               ├─────────────────────────────────────────────────────────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9869866Z │                    │ CVE-2025-66471 │          │        │                   │               │ urllib3: urllib3 Streaming API improperly handles highly    │
+security | Trivy image scan | 2026-11-26T17:37:54.9870769Z │                    │                │          │        │                   │               │ compressed data                                             │
+security | Trivy image scan | 2026-11-26T17:37:54.9871595Z │                    │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2025-66471                  │
+security | Trivy image scan | 2026-11-26T17:37:54.9872627Z │                    ├────────────────┤          │        │                   ├───────────────┼─────────────────────────────────────────────────────────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9873509Z │                    │ CVE-2026-21441 │          │        │                   │ 2.6.3         │ urllib3: urllib3 vulnerable to decompression-bomb safeguard │
+security | Trivy image scan | 2026-11-26T17:37:54.9874378Z │                    │                │          │        │                   │               │ bypass when following HTTP redirects (streaming...          │
+security | Trivy image scan | 2026-11-26T17:37:54.9875259Z │                    │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-21441                  │
+security | Trivy image scan | 2026-11-26T17:37:54.9876115Z │                    ├────────────────┤          │        │                   ├───────────────┼─────────────────────────────────────────────────────────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9877583Z │                    │ CVE-2026-44431 │          │        │                   │ 2.7.0         │ urllib3: urllib3: Information disclosure via cross-origin   │
+security | Trivy image scan | 2026-11-26T17:37:54.9878701Z │                    │                │          │        │                   │               │ redirects forwarding sensitive headers                      │
+security | Trivy image scan | 2026-11-26T17:37:54.9879532Z │                    │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-44431                  │
+security | Trivy image scan | 2026-11-26T17:37:54.9880439Z │                    ├────────────────┤          │        │                   ├───────────────┼─────────────────────────────────────────────────────────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9881338Z │                    │ CVE-2026-97687 │          │        │                   │ 2.8.0         │ urllib3: urllib3: Traffic interception via HTTPS proxy TLS  │
+security | Trivy image scan | 2026-11-26T17:37:54.9882268Z │                    │                │          │        │                   │               │ configuration override                                      │
+security | Trivy image scan | 2026-11-26T17:37:54.9883116Z │                    │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-97687                  │
+security | Trivy image scan | 2026-11-26T17:37:54.9883953Z │                    ├────────────────┤          │        │                   │               ├─────────────────────────────────────────────────────────────┤
+security | Trivy image scan | 2026-11-26T17:37:54.9884829Z │                    │ CVE-2026-97689 │          │        │                   │               │ urllib3: urllib3: Denial of Service via unbounded memory    │
+security | Trivy image scan | 2026-11-26T17:37:54.9885706Z │                    │                │          │        │                   │               │ allocation in chunk parser...                               │
+security | Trivy image scan | 2026-11-26T17:37:54.9886592Z │                    │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-97689                  │
+security | Trivy image scan | 2026-11-26T17:37:54.9887822Z └────────────────────┴────────────────┴──────────┴────────┴───────────────────┴───────────────┴─────────────────────────────────────────────────────────────┘
+security | Trivy image scan | 2026-11-26T17:37:54.9900663Z ##[error]Process completed with exit code 1.

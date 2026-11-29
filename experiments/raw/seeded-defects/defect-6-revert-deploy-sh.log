@@ -1,0 +1,18 @@
+2026-11-26T17:45:16.8271996Z ##[group]Run scripts/deploy.sh
+METRIC deploy_started_at=1795715116840
+2026-11-26T17:45:16.841Z DEPLOY_START function=guarded-deploy alias=live image=guarded-deploy:a26cb7b2f011e787f48a4c46243ed24f8ff169e7
+2026-11-26T17:45:18.111Z PREV: alias live -> version 3
+2026-11-26T17:45:22.664Z PUBLISHED: version 5; waiting for it to be ready
+METRIC version_active_at=1795715137995
+2026-11-26T17:45:37.996Z ACTIVE: version 5
+2026-11-26T17:45:37.997Z SMOKE_START: invoking version 5 directly with health.json
+2026-11-26T17:45:41.399Z SMOKE_RESULT: function_error=none status=200 version=a26cb7b2f011e787f48a4c46243ed24f8ff169e7
+METRIC smoke_passed_at=1795715141400
+2026-11-26T17:45:41.402Z SMOKE_PASS: version 5 reports a26cb7b2f011e787f48a4c46243ed24f8ff169e7
+METRIC alias_moved_at=1795715142597
+2026-11-26T17:45:42.598Z ALIAS_MOVED: live 3 -> 5
+2026-11-26T17:45:43.310Z LIVE_CHECK attempt=1/5 status=200 version=a26cb7b2f011e787f48a4c46243ed24f8ff169e7 expected=a26cb7b2f011e787f48a4c46243ed24f8ff169e7
+METRIC live_check_passed_at=1795715143311
+METRIC deploy_duration_ms=26471
+2026-11-26T17:45:43.312Z DEPLOY_OK: live -> version 5 serving a26cb7b2f011e787f48a4c46243ed24f8ff169e7
+2026-11-26T17:45:43.315Z EXIT code=0 alias_state=verified prev=3 new=5

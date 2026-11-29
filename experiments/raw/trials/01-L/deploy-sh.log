@@ -1,0 +1,17 @@
+METRIC deploy_started_at=1795873899346
+2026-11-28T13:51:39.348Z DEPLOY_START function=guarded-deploy alias=live image=guarded-deploy:3fb3d63d076da7ce6133cef444b2ae60cba7966b
+2026-11-28T13:51:40.732Z PREV: alias live -> version 8
+2026-11-28T13:51:45.177Z PUBLISHED: version 9; waiting for it to be ready
+METRIC version_active_at=1795873920588
+2026-11-28T13:52:00.589Z ACTIVE: version 9
+2026-11-28T13:52:00.590Z SMOKE_START: invoking version 9 directly with health.json
+2026-11-28T13:52:04.228Z SMOKE_RESULT: function_error=none status=200 version=3fb3d63d076da7ce6133cef444b2ae60cba7966b
+METRIC smoke_passed_at=1795873924229
+2026-11-28T13:52:04.231Z SMOKE_PASS: version 9 reports 3fb3d63d076da7ce6133cef444b2ae60cba7966b
+METRIC alias_moved_at=1795873925465
+2026-11-28T13:52:05.467Z ALIAS_MOVED: live 8 -> 9
+2026-11-28T13:52:06.174Z LIVE_CHECK attempt=1/5 status=200 version=3fb3d63d076da7ce6133cef444b2ae60cba7966b expected=3fb3d63d076da7ce6133cef444b2ae60cba7966b
+METRIC live_check_passed_at=1795873926175
+METRIC deploy_duration_ms=26829
+2026-11-28T13:52:06.177Z DEPLOY_OK: live -> version 9 serving 3fb3d63d076da7ce6133cef444b2ae60cba7966b
+2026-11-28T13:52:06.179Z EXIT code=0 alias_state=verified prev=8 new=9

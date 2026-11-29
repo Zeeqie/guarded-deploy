@@ -1,0 +1,68 @@
+test | Run pytest | ﻿2026-11-26T17:36:46.7463760Z ##[group]Run pytest
+test | Run pytest | 2026-11-26T17:36:46.7464184Z ^[[36;1mpytest^[[0m
+test | Run pytest | 2026-11-26T17:36:46.7493229Z shell: /usr/bin/bash -e {0}
+test | Run pytest | 2026-11-26T17:36:46.7493710Z env:
+test | Run pytest | 2026-11-26T17:36:46.7493979Z   TRIVY_VERSION: 0.76.1
+test | Run pytest | 2026-11-26T17:36:46.7494455Z   TRIVY_SHA256: e174dff2a6dba5e3ae41f8d0537a6324405bd08132497340304c6b20e0f16a1f
+test | Run pytest | 2026-11-26T17:36:46.7495023Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/arm64
+test | Run pytest | 2026-11-26T17:36:46.7495520Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib/pkgconfig
+test | Run pytest | 2026-11-26T17:36:46.7496051Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+test | Run pytest | 2026-11-26T17:36:46.7496486Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+test | Run pytest | 2026-11-26T17:36:46.7496935Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+test | Run pytest | 2026-11-26T17:36:46.7497407Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib
+test | Run pytest | 2026-11-26T17:36:46.7497789Z ##[endgroup]
+test | Run pytest | 2026-11-26T17:36:49.5600484Z ============================= test session starts ==============================
+test | Run pytest | 2026-11-26T17:36:49.5602367Z platform linux -- Python 3.12.16, pytest-9.1.1, pluggy-1.7.0
+test | Run pytest | 2026-11-26T17:36:49.5602941Z rootdir: /home/runner/work/guarded-deploy/guarded-deploy
+test | Run pytest | 2026-11-26T17:36:49.5603414Z configfile: pyproject.toml
+test | Run pytest | 2026-11-26T17:36:49.5603699Z testpaths: tests
+test | Run pytest | 2026-11-26T17:36:49.5603950Z plugins: anyio-4.15.1, cov-7.1.0
+test | Run pytest | 2026-11-26T17:36:49.5604337Z collected 19 items
+test | Run pytest | 2026-11-26T17:36:49.5604469Z 
+test | Run pytest | 2026-11-26T17:36:50.5863600Z tests/test_api.py .........                                              [ 47%]
+test | Run pytest | 2026-11-26T17:36:52.3498934Z tests/test_deploy_sh.py ........                                         [ 89%]
+test | Run pytest | 2026-11-26T17:36:52.4793800Z tests/test_seeded_defect_1.py F                                          [ 94%]
+test | Run pytest | 2026-11-26T17:36:52.6100369Z tests/test_smoke_event.py .                                              [100%]
+test | Run pytest | 2026-11-26T17:36:52.6100841Z 
+test | Run pytest | 2026-11-26T17:36:52.6101465Z =================================== FAILURES ===================================
+test | Run pytest | 2026-11-26T17:36:52.6102286Z ________________________ test_health_status_is_healthy _________________________
+test | Run pytest | 2026-11-26T17:36:52.6102579Z 
+test | Run pytest | 2026-11-26T17:36:52.6102958Z client = <starlette.testclient.TestClient object at 0xff85ad42b410>
+test | Run pytest | 2026-11-26T17:36:52.6103291Z 
+test | Run pytest | 2026-11-26T17:36:52.6103421Z     def test_health_status_is_healthy(client):
+test | Run pytest | 2026-11-26T17:36:52.6103843Z         # Wrong on purpose: /health returns status "ok", not "healthy".
+test | Run pytest | 2026-11-26T17:36:52.6104371Z >       assert client.get("/health").json()["status"] == "healthy"
+test | Run pytest | 2026-11-26T17:36:52.6104820Z E       AssertionError: assert 'ok' == 'healthy'
+test | Run pytest | 2026-11-26T17:36:52.6105162Z E         
+test | Run pytest | 2026-11-26T17:36:52.6105445Z E         - healthy
+test | Run pytest | 2026-11-26T17:36:52.6105676Z E         + ok
+test | Run pytest | 2026-11-26T17:36:52.6105868Z 
+test | Run pytest | 2026-11-26T17:36:52.6105999Z tests/test_seeded_defect_1.py:6: AssertionError
+test | Run pytest | 2026-11-26T17:36:52.6106425Z =============================== warnings summary ===============================
+test | Run pytest | 2026-11-26T17:36:52.6107045Z ../../../../../opt/hostedtoolcache/Python/3.12.16/arm64/lib/python3.12/site-packages/fastapi/testclient.py:1
+test | Run pytest | 2026-11-26T17:36:52.6108404Z   /opt/hostedtoolcache/Python/3.12.16/arm64/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+test | Run pytest | 2026-11-26T17:36:52.6109606Z     from starlette.testclient import TestClient as TestClient  # noqa
+test | Run pytest | 2026-11-26T17:36:52.6110032Z 
+test | Run pytest | 2026-11-26T17:36:52.6110356Z ../../../../../opt/hostedtoolcache/Python/3.12.16/arm64/lib/python3.12/site-packages/mangum/adapter.py:65
+test | Run pytest | 2026-11-26T17:36:52.6111250Z   /opt/hostedtoolcache/Python/3.12.16/arm64/lib/python3.12/site-packages/mangum/adapter.py:65: DeprecationWarning: There is no current event loop
+test | Run pytest | 2026-11-26T17:36:52.6111952Z     asyncio.get_event_loop()
+test | Run pytest | 2026-11-26T17:36:52.6112141Z 
+test | Run pytest | 2026-11-26T17:36:52.6112386Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+test | Run pytest | 2026-11-26T17:36:52.6112993Z ================================ tests coverage ================================
+test | Run pytest | 2026-11-26T17:36:52.6114122Z _______________ coverage: platform linux, python 3.12.16-final-0 _______________
+test | Run pytest | 2026-11-26T17:36:52.6114437Z 
+test | Run pytest | 2026-11-26T17:36:52.6114571Z Name                Stmts   Miss  Cover   Missing
+test | Run pytest | 2026-11-26T17:36:52.6114998Z -------------------------------------------------
+test | Run pytest | 2026-11-26T17:36:52.6115320Z app/__init__.py         0      0   100%
+test | Run pytest | 2026-11-26T17:36:52.6115646Z app/main.py            30      0   100%
+test | Run pytest | 2026-11-26T17:36:52.6116020Z app/repository.py      27      0   100%
+test | Run pytest | 2026-11-26T17:36:52.6116325Z -------------------------------------------------
+test | Run pytest | 2026-11-26T17:36:52.6116693Z TOTAL                  57      0   100%
+test | Run pytest | 2026-11-26T17:36:52.6117069Z Required test coverage of 80.0% reached. Total coverage: 100.00%
+test | Run pytest | 2026-11-26T17:36:52.6117602Z =========================== short test summary info ============================
+test | Run pytest | 2026-11-26T17:36:52.6118353Z FAILED tests/test_seeded_defect_1.py::test_health_status_is_healthy - AssertionError: assert 'ok' == 'healthy'
+test | Run pytest | 2026-11-26T17:36:52.6119333Z   
+test | Run pytest | 2026-11-26T17:36:52.6119681Z   - healthy
+test | Run pytest | 2026-11-26T17:36:52.6119902Z   + ok
+test | Run pytest | 2026-11-26T17:36:52.6120297Z =================== 1 failed, 18 passed, 2 warnings in 3.02s ===================
+test | Run pytest | 2026-11-26T17:36:52.7840500Z ##[error]Process completed with exit code 1.
