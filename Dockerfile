@@ -1,8 +1,8 @@
 # Index digest of public.ecr.aws/lambda/python:3.12 (multi-arch; Docker picks linux/arm64 on this host).
 # Resolved with: docker buildx imagetools inspect public.ecr.aws/lambda/python:3.12
-ARG BASE=public.ecr.aws/lambda/python:3.12@sha256:25aee9bac65f131c5d090d3e3a36ccf232d65cf3e6c1dbd0bffd43ca7ce34406
+ARG BASE=public.ecr.aws/lambda/python:3.12@sha256:84521e21fdce5bef256b1fed6cf35fac882755950e434aa3273972592b37df7c
 # AL2023 repos are frozen per release; pinning --releasever keeps the patched OS reproducible.
-ARG AL2023_RELEASE=2023.12.20261120
+ARG AL2023_RELEASE=2023.12.20261211
 
 # --- build stage: install runtime deps only (no dev tools reach the final image) ---
 FROM ${BASE} AS build
