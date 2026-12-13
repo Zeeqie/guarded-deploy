@@ -241,7 +241,5 @@ override.tf.json
 # deploy-sh.log and a fresh clone reported n=0.
 !experiments/raw/**
 
-# Local working notes and assistant instructions: kept outside version control.
-CLAUDE.md
-CLAUDE.local.md
+# Local working notes: kept outside version control.
 docs/learning/

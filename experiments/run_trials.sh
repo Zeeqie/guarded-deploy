@@ -133,11 +133,11 @@ trivial_pr() { # creates, CI-gates and merges a one-line PR; sets MERGE_SHA, MER
   mkdir -p experiments/trials
   printf 'trial %s %s %s\n' "$N" "$kind" "$(now)" >>experiments/trials/log.txt
   git add experiments/trials/log.txt
-  git commit -qm "chore: experiment trial ${N} (${kind})" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  git commit -qm "chore: experiment trial ${N} (${kind})"
   git push -q -u origin "$branch" 2>/dev/null
   PR_URL="$(gh pr create --repo "$REPO" --base main --head "$branch" \
     --title "chore: experiment trial ${N} (${kind})" \
-    --body $'Rollback/lead-time trial (one-line change to experiments/trials/log.txt).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)' | tail -1)"
+    --body $'Rollback/lead-time trial (one-line change to experiments/trials/log.txt).' | tail -1)"
   local head ci
   head="$(git rev-parse HEAD)"
   ci="$(find_run CI "$head" pull_request 120)" || die "no CI run for PR head"
